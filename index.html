@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منصة عمليات رافيلا</title>
+<meta name="description" content="نموذج مقترح لمنصة عمليات متجر أزياء نسائية: لوحة تحكم للطلبات والإرجاعات والشحن التلقائي والاسترداد الموحد، مع بوابة إرجاع للعميلة وصلاحيات للموظفين، وتنبيهات للتأخير ومؤشرات شهرية للإرجاعات والمناديب، وإرجاع ذاتي للعميلات وإشعارات تسويقية. تصميم أبيض وذهبي بشريط علوي داكن. يشبه لوحات إدارة المتاجر وأنظمة إدارة المرتجعات.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a1d17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رافيلا">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15100d);--panel:light-dark(#f8f4ef,#201915);--line:light-dark(#e9e0d6,#352b24);
+--ink:light-dark(#231a15,#f2ebe3);--mute:light-dark(#76665a,#a99a8d);
+--gold:#be8a3d;--gk:light-dark(#8d6022,#dcab5e);--band:#2a1d17;
+--ok:light-dark(#1f7a4d,#5fd39a);--okb:light-dark(#e5f4ec,#14301f);
+--warn:light-dark(#9a5b00,#f0b453);--warnb:light-dark(#fbf0dc,#33270f);
+--bad:light-dark(#b3261e,#ff8a80);--badb:light-dark(#fbe7e5,#3a1714);
+--info:light-dark(#2457a6,#8ab4ff);--infob:light-dark(#e6eefb,#16233b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#f6eee4}
+.top{max-width:1240px;margin:auto;padding:16px 20px 0;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{font-family:"El Messiri",serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1}
+.brand small{display:block;color:#cdbfb2;font-size:13px}
+.brand b{display:block;font-size:17px;font-weight:600}
+.proto{background:#3a2a20;border:1px solid #6b5140;color:#f1d9b5;border-radius:999px;padding:4px 12px;font-size:13px}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:#cdbfb2}
+.who select option{color:#231a15}
+.fld{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px;color:var(--ink);font-family:inherit}
+textarea.fld{min-height:84px;resize:vertical}
+.who select{-webkit-appearance:none;appearance:none;background:#3a2a20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f1d9b5' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat left 10px center;border:1px solid #6b5140;color:#fff;border-radius:10px;padding:8px 10px 8px 30px;min-height:44px;font-size:16px}
+nav{max-width:1240px;margin:auto;padding:10px 12px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#d9ccbf;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:500;font-size:15px;display:flex;gap:6px;align-items:center}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a.off{opacity:.4}
+nav .n{background:var(--gold);color:#2a1d17;border-radius:999px;font-size:12px;padding:0 7px;font-weight:600}
+main{max-width:1240px;margin:auto;padding:24px 20px 60px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.head p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--panel);border-radius:18px;padding:18px}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi b{display:block;font-family:"El Messiri",serif;font-size:44px;line-height:1.1;color:var(--ink)}
+.kpi em{font-style:normal;font-size:13px;color:var(--gk)}
+.kpi.hero{background:var(--gold);color:#2a1d17}.kpi.hero span,.kpi.hero em{color:#3d2a1a}.kpi.hero b{color:#2a1d17}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:18px;padding:18px}
+.card h3{font-size:22px;margin-bottom:12px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--gold)}
+.bar .t{background:var(--line);border-radius:6px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
+.list li small{display:block;color:var(--mute);font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:8px;background:var(--gold)}
+.dot.bad{background:var(--bad)}.dot.ok{background:var(--ok)}.dot.info{background:var(--info)}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--line)}
+.c-ok{background:var(--okb);color:var(--ok)}.c-warn{background:var(--warnb);color:var(--warn)}.c-bad{background:var(--badb);color:var(--bad)}.c-info{background:var(--infob);color:var(--info)}.c-gold{background:light-dark(#f6ead6,#3a2c18);color:var(--gk)}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:500}
+.btn.p{background:var(--gold);border-color:var(--gold);color:#2a1d17}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
+.tools input[type=search]{flex:1 1 260px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;color:var(--mute);font-weight:500;font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--panel)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ship{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sub{color:var(--mute);font-size:13px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.col{background:var(--panel);border-radius:16px;padding:12px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.col h4{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.rc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:start;width:100%;display:grid;gap:4px}
+.rc:hover{border-color:var(--gold)}
+.rc b{font-size:15px}.rc .sub{display:flex;justify-content:space-between;gap:6px}
+.drawer{position:fixed;inset:0;background:rgba(20,12,8,.45);display:none;z-index:20}
+.drawer.on{display:block}
+.drawer aside{position:absolute;inset-block:0;inset-inline-end:0;width:min(520px,100%);background:var(--bg);padding:22px;overflow-y:auto;display:grid;align-content:start;gap:14px}
+.x{position:absolute;inset-inline-start:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{position:relative;padding:0 26px 14px 0;font-size:15px}
+.steps li::before{content:"";position:absolute;right:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.steps li::after{content:"";position:absolute;right:9px;top:22px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.done::before{background:var(--gold)}.steps li.now::before{background:var(--gold);box-shadow:0 0 0 4px light-dark(#f3e3c8,#4a3618)}
+.steps li.now{font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:16px}
+.fs{background:var(--bg);border-radius:14px;padding:14px;border-top:4px solid var(--gold)}
+.fs b{display:block;font-size:15px}.fs span{font-size:13px;color:var(--mute)}
+.fs.alt{border-top-color:var(--info)}
+.rule{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border:0}
+.sw{appearance:none;width:52px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:right .2s}
+.sw:checked{background:var(--gold)}.sw:checked::after{right:25px}
+.gw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:16px}
+.g{background:var(--panel);border-radius:14px;padding:14px}
+.g b{display:block}.g span{font-size:13px;color:var(--mute)}
+.portal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:start}
+.phone{max-width:390px;width:100%;margin-inline:auto;border:10px solid var(--band);border-radius:36px;overflow:hidden;background:var(--bg);box-shadow:0 20px 50px rgba(42,29,23,.18)}
+.ph{background:var(--band);color:var(--gold);text-align:center;padding:14px;font-family:"El Messiri",serif;font-size:24px}
+.pb{padding:18px;display:grid;gap:12px;min-height:520px;align-content:start}
+.pb label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.pb input,.pb select,.pb textarea{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px;color:var(--ink)}
+.pick{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;color:var(--ink)}
+.pick input{min-height:auto;width:22px;height:22px;accent-color:var(--gold)}
+.pdots{display:flex;gap:6px;justify-content:center}.pdots i{width:28px;height:4px;border-radius:2px;background:var(--line)}.pdots i.on{background:var(--gold)}
+.perm td{text-align:center}.perm td:first-child,.perm th:first-child{text-align:start}
+.perm input{width:22px;height:22px;accent-color:var(--gold)}
+.tag{font-size:12px;color:var(--warn)}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:var(--band);color:#f6eee4;padding:12px 18px;border-radius:14px;z-index:30;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.welcome{position:fixed;top:18px;right:18px;width:min(400px,calc(100vw - 36px));background:var(--band);color:#f6eee4;border:1px solid #6b5140;border-radius:18px;padding:16px 20px;z-index:40;box-shadow:0 18px 40px rgba(42,29,23,.28);opacity:0;transform:translateY(-14px);transition:.45s;pointer-events:none;display:flex;gap:14px;align-items:center}
+.welcome.on{opacity:1;transform:none}
+.welcome .wm{font-family:"El Messiri",serif;color:var(--gold);font-size:30px;line-height:1}
+.welcome b{display:block;font-family:"El Messiri",serif;font-size:21px}
+.welcome span{display:block;color:#d9ccbf;font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center;padding:18px}
+.lock{background:var(--warnb);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:700px){
+body{font-size:15px}
+.top{padding:10px 14px 0;gap:8px 12px;flex-wrap:nowrap}
+.brand{gap:8px}.mark{font-size:24px}
+.brand b{font-size:14px}.brand small,.proto{display:none}
+.who{font-size:0;gap:0}
+.who select{font-size:14px;min-height:36px;padding:4px 8px 4px 26px;border-radius:9px;max-width:48vw;background-position:left 8px center}
+nav{position:sticky;top:0;z-index:15;background:var(--band);padding:8px 12px 10px;gap:6px}
+nav a{padding:6px 12px;border-radius:999px;font-size:13px;gap:5px;border:1px solid #4a372b}
+nav a[aria-current=page]{background:var(--gold);color:#2a1d17;border-color:var(--gold)}
+nav .n{font-size:11px;padding:0 6px}
+nav a[aria-current=page] .n{background:#2a1d17;color:var(--gold)}
+main{padding:16px 14px 40px}
+.head{margin-bottom:12px}.head h2{font-size:24px}.head p{font-size:14px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpi{padding:12px;border-radius:14px}.kpi span{font-size:12px}.kpi b{font-size:28px}.kpi em{font-size:12px}
+.grid2{gap:10px}
+.card{padding:14px;border-radius:14px}.card h3{font-size:18px;margin-bottom:10px}
+.list li{font-size:14px;padding:9px 10px;gap:8px}.list li small{font-size:12px}
+.btn{min-height:38px;padding:6px 12px;font-size:14px;border-radius:10px}
+.list li .btn{flex:none}
+.tools{gap:6px}
+.tools input,.tools select{min-height:40px;padding:6px 10px}
+.tools input[type=search]{flex:1 1 100%}
+.chip{font-size:12px;padding:2px 8px}
+.board{grid-auto-columns:minmax(220px,78vw)}
+.flow,.gw{gap:8px}.fs,.g{padding:12px}
+.rule{gap:10px;font-size:14px}
+.phone{border-width:6px;border-radius:28px}.pb{padding:14px;min-height:0}
+.drawer aside{padding:16px}
+.welcome{top:10px;right:10px;left:10px;width:auto;padding:12px 14px;border-radius:14px}
+.welcome b{font-size:17px}.welcome span{font-size:13px}.welcome .wm{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 2em}.mark{font-size:28px}}
+header{padding-top:env(safe-area-inset-top)}footer{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+footer button{background:none;border:0;color:var(--gk);text-decoration:underline;font-size:13px;padding:4px 6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <span class="mark">رافيلا</span>
+      <div><b>منصة العمليات</b><small>لوحة التحكم</small></div>
+      <span class="proto">نموذج مقترح · بيانات تجريبية</span>
+    </div>
+    <label class="who">المستخدم
+      <select id="who"></select>
+    </label>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"><p>جارٍ تحميل المنصة…</p></main>
+<div class="drawer" id="drawer"><aside id="pane"></aside></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="welcome" id="welcome" role="status" aria-live="polite"></div>
+<footer>نموذج مقترح لمتجر رافيلا · البيانات تجريبية · <button type="button" id="resetDemo">إعادة ضبط النسخة التجريبية</button></footer>
+
+<script>
+{
+/* ========= بيانات تجريبية ========= */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
+const PRODUCTS=[
+ ['فستان سهرة لؤلؤي',590,'ready'],['طقم تيور مخمل',420,'ready'],['فستان شيفون زيتي',360,'ready'],['عباية كريب ناعمة',280,'ready'],
+ ['فستان ساتان ذهبي (تفصيل)',690,'pre'],['طقم تيور مطرز (طلب مسبق)',540,'pre'],['فستان شتوي صوف',310,'ready'],['فستان كاجوال قطن',195,'ready'],
+ ['فستان مناسبات بالدانتيل (طلب مسبق)',640,'pre'],['طقم شتوي مريح',95,'ready']];
+const NORET=new Set(['فستان ساتان ذهبي (تفصيل)','طقم تيور مطرز (طلب مسبق)','فستان مناسبات بالدانتيل (طلب مسبق)','طقم شتوي مريح']);
+const NAMES=['نورة','سارة','ريم','لمى','هيا','العنود','جود','دانة','منيرة','شوق','أريج','وعد','رهف','غدير','لطيفة','مها'];
+const CITIES=['الرياض','الرياض','الرياض','بريدة','بريدة','جدة','الدمام','مكة','المدينة','الخبر','أبها','تبوك'];
+const COURIERS=['مندوب الرياض','مندوب بريدة'];
+const PAYS=['مدى','Apple Pay','فيزا/ماستركارد','تابي','تمارا'];
+const SIZES=['S','M','L','XL'];
+const CARRIERS=['سبل','سمسا','أرامكس'];
+const OST=['جديد','قيد التجهيز','تم الشحن جزئيًا','تم الشحن','تم التوصيل'];
+const today=new Date();const dayAgo=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d};
+const fmt=d=>`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+const sar=n=>`${n.toLocaleString('en-US')} ر.س`;
+const trk=()=>'TRK'+Math.floor(1e8+rnd()*9e8);
+
+const orders=[];
+for(let i=0;i<42;i++){
+  const n=1+Math.floor(rnd()*3),items=[];
+  for(let k=0;k<n;k++){const p=pick(PRODUCTS);items.push({name:p[0],price:p[1],type:p[2],size:pick(SIZES)})}
+  const age=Math.floor(rnd()*35),city=pick(CITIES),courier=city==='الرياض'?'مندوب الرياض':city==='بريدة'?'مندوب بريدة':pick(CARRIERS);
+  const hasPre=items.some(x=>x.type==='pre'),hasReady=items.some(x=>x.type==='ready');
+  let st=age<1?0:age<3?1:age<8?(hasPre&&hasReady?2:3):4;
+  const ships=[];
+  if(st>=1&&hasReady)ships.push({items:items.filter(x=>x.type==='ready').map(x=>x.name),carrier:pick(CARRIERS),tracking:st>=2||!hasPre?trk():'',state:st>=4?'تم التوصيل':st>=2?'بالطريق':'جاهزة للاستلام',eta:'1-3 أيام'});
+  if(hasPre)ships.push({items:items.filter(x=>x.type==='pre').map(x=>x.name),carrier:pick(CARRIERS),tracking:st>=3?trk():'',state:st>=4?'تم التوصيل':st>=3?'بالطريق':'قيد التفصيل',eta:'10-14 يوم'});
+  ships.forEach(s=>s.carrier=courier);
+  if(st===1&&rnd()<.55)ships.forEach(s=>{s.tracking='';if(s.state!=='قيد التفصيل')s.state='جاهزة للاستلام'});
+  const hrs=age*24+Math.floor(rnd()*20);
+  orders.push({id:24310+i*7,date:dayAgo(age),age,hrs,customer:pick(NAMES)+' '+'ع م س ر ق'.split(' ')[i%5]+'.',city,courier,pay:pick(PAYS),items,status:OST[st],ships,total:items.reduce((s,x)=>s+x.price,0)+(rnd()<.4?0:25)});
+}
+orders.sort((a,b)=>a.age-b.age);
+
+const STAGES=['طلب جديد','تمت الموافقة','الشحنة بالطريق إلينا','تم استلام القطعة','قيد الفحص','تم الاسترداد'];
+const STDESC=['وصلنا طلبك ونراجعه الآن.','تمت الموافقة على طلبك. سلّمي القطعة للمندوب مع بوليصة الإرجاع.','القطعة بالطريق إلى مستودعنا.','استلمنا القطعة، وتنتقل الآن للفحص.','قطعتك قيد الفحص عند فريقنا. بعد التأكد من حالتها يُنفَّذ الاسترداد لنفس طريقة الدفع. ما تحتاجين تتواصلين معنا، يوصلك إشعار عند كل خطوة.','تم استرداد المبلغ لنفس طريقة الدفع.'];
+const WIN=24;
+const REASONS=['المقاس كبير','المقاس صغير','اللون يختلف عن الصور','عيب في الخياطة','وصلني منتج غير المطلوب','غيرت رأيي'];
+const delivered=orders.filter(o=>o.status==='تم التوصيل');
+delivered.forEach((o,i)=>{o.delH=Math.max(30,(o.age-8)*24+10+i)});
+{const a=delivered[0],b=delivered[1];a.delH=6;b.delH=50;
+ a.items=[{name:'فستان سهرة لؤلؤي',price:590,type:'ready',size:'M'},{name:'طقم شتوي مريح',price:95,type:'ready',size:'L'}];a.total=a.items.reduce((s,x)=>s+x.price,0)+25;}
+const H=36e5,NOW=Date.now();
+const returns=[];
+[0,0,1,1,2,2,2,3,3,4,4,5,5].forEach((s,i)=>{const o=delivered[(i*5+2)%delivered.length];const it=o.items.find(x=>!NORET.has(x.name))||{name:'فستان شيفون زيتي',price:360,size:'M'};
+  returns.push({id:'R-'+(1180+i),order:o.id,type:i%3===1?'استبدال':'إرجاع',customer:o.customer,city:o.city,courier:o.courier,pay:o.pay,item:it.name+' · '+it.size,amount:it.price,reason:pick(REASONS),stage:s,rejected:false,created:dayAgo(2+i),payDate:o.date,upd:NOW-(s===3&&i%2?62:s===4&&i%2?55:5+i)*H,auto:i%4!==3,tracking:s>=2?trk():'',notes:[]})});
+
+const PERMS=[['orders_view','عرض الطلبات'],['orders_edit','تعديل الطلبات'],['export','البحث والتصدير'],['shipping','الشحن'],['returns','إدارة المرتجعات'],['refunds','تنفيذ الاسترداد'],['reports','التقارير'],['marketing','إشعارات العملاء'],['inventory','المخزون'],['audit','سجل حركات الموظفين'],['team','الموظفين والصلاحيات']];
+const ROLE_DEF={
+ 'مالك المتجر':['orders_view','orders_edit','export','shipping','returns','refunds','reports','marketing','inventory','audit','team'],
+ 'مسؤول':['orders_view','orders_edit','export','shipping','returns','refunds','reports','marketing','inventory','audit'],
+ 'مسؤول شحن':['orders_view','shipping','returns','inventory'],
+ 'مسؤول طلبات':['orders_view','orders_edit','export','returns','inventory'],
+ 'سعيد محاسب':['orders_view','export','refunds','reports'],
+ 'رناد':['orders_view','returns'],
+ 'حصاد':['orders_view','export','reports'],
+ 'خطى':['orders_view']};
+const CUSTOM=['رناد','حصاد','خطى'];
+const TEAM=[['Rafa','مالك المتجر',1],['صلاح','مسؤول شحن',1],['نواف','مسؤول',1],['SAYED','سعيد محاسب',1],['فاطمة','رناد',1],['شهد إدارة','رناد',1],['رغد','رناد',1],['زكريا','مسؤول طلبات',1],['تركي','حصاد',1],['شهد الدوسري','رناد',1],['خطى','خطى',0]];
+
+const DEF_RULES={auto:true,split:true,notify:true,returnLabel:true,madaAlert:true,autoApprove:true,autoRefund:false,finalSale:true,window24:true};
+const SECTIONS=['كولكشن فساتين العيد','كولكشن فساتين الشتاء','مجموعة رافيلا الحصرية'];
+const AUD=[['optin','كل العميلات الموافقات على العروض',1240],['recent','اشترين خلال آخر 90 يوم',486],['dormant','لم يشترين منذ 6 أشهر',312]];
+const CH=[['sms','رسالة نصية'],['wa','واتساب'],['mail','البريد'],['push','إشعار داخل المتجر']];
+let S={camp:{type:'section',section:SECTIONS[0],code:'EID20',pct:20,text:'',edited:false,ch:{sms:true,wa:true,mail:false,push:true},aud:'optin',when:'now',at:''},camps:[{d:dayAgo(5),t:'وصل كولكشن فساتين الشتاء في رافيلا',ch:'رسالة نصية · إشعار داخل المتجر',n:1240,st:'تم الإرسال'},{d:dayAgo(12),t:'كود WINTER15 خصم 15%',ch:'واتساب · البريد',n:486,st:'تم الإرسال'}],view:'home',who:0,roles:JSON.parse(JSON.stringify(ROLE_DEF)),rules:{...DEF_RULES},returns,log:[],q:'',fst:'',fpay:'',ftype:'',fcr:'',portal:{step:1}};
+const LS='ravella-demo-v1';
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.roles=v.roles||S.roles;if(v.camps)S.camps=v.camps.map(c=>({...c,d:new Date(c.d)}));S.rules={...DEF_RULES,...v.rules};S.who=v.who||0;if(v.returns)S.returns=v.returns.map(r=>({...r,created:new Date(r.created),payDate:new Date(r.payDate)}));S.log=v.log||[]}}catch(e){}
+S.rules.autoRefund=false;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify({roles:S.roles,rules:S.rules,who:S.who,returns:S.returns,log:S.log,camps:S.camps}))}catch(e){}};
+if(!S.log.length){S.log=[
+ {d:'اليوم',t:'11:20',who:'النظام',what:'رفض فوري لطلب إرجاع «فستان ساتان ذهبي (تفصيل)»: قطعة لا تقبل الإرجاع'},
+ {d:'اليوم',t:'11:02',who:'فاطمة',what:'وافقت على طلب الإرجاع R-1182'},
+ {d:'اليوم',t:'10:48',who:'زكريا',what:'ألغى الطلب #24317 بطلب العميلة'},
+ {d:'اليوم',t:'10:31',who:'زكريا',what:'صدّر طلبات الأسبوع إلى ملف إكسل'},
+ {d:'اليوم',t:'10:12',who:'شهد إدارة',what:'أضافت 6 قطع لمخزون «فستان سهرة لؤلؤي» مقاس S'},
+ {d:'اليوم',t:'10:05',who:'النظام',what:'أنشأ 6 شحنات تلقائية لقطع جاهزة'},
+ {d:'اليوم',t:'09:58',who:'النظام',what:'رفض تلقائي لطلب إرجاع على الطلب #24352: انتهت مدة 24 ساعة من الاستلام'},
+ {d:'اليوم',t:'09:40',who:'SAYED',what:'نفّذ استرداد R-1191 عبر بوابة الدفع'},
+ {d:'اليوم',t:'09:21',who:'نواف',what:'غيّر حالة الطلب #24331 إلى «قيد التجهيز»'},
+ {d:'اليوم',t:'09:12',who:'صلاح',what:'استلم قطعة المرتجع R-1187 وحوّلها للفحص'},
+ {d:'أمس',t:'21:15',who:'Rafa',what:'عدّلت سعر «طقم تيور مخمل» من 450 إلى 420 ر.س'},
+ {d:'أمس',t:'18:40',who:'شهد الدوسري',what:'خصمت قطعتين تالفتين من مخزون «عباية كريب ناعمة» مقاس M'},
+ {d:'أمس',t:'16:05',who:'Rafa',what:'أضافت صلاحية التصدير لدور «حصاد»'},
+ {d:'أمس',t:'13:30',who:'زكريا',what:'ألغى الطلب #24296: الدفع لم يكتمل'}]}
+const LT=w=>/استرداد/.test(w)?'استرداد':/إرجاع|استبدال|R-\d/.test(w)?'إرجاع':/مخزون|كمية|قطع ل|قطعتين/.test(w)?'مخزون':/صلاحي|قاعدة/.test(w)?'صلاحيات وإعدادات':/صدّر/.test(w)?'تصدير':/شحن/.test(w)?'شحن':/سعر/.test(w)?'منتجات':/طلب|الطلب/.test(w)?'طلبات':/إشعار/.test(w)?'إشعارات':'أخرى';
+/* المخزون */
+let sd=11;const r2=()=>(sd=(sd*48271)%2147483647)/2147483647;
+const COLORS=['أسود','عنابي','زيتي','بيج','ذهبي'];
+const STOCK=[];PRODUCTS.filter(p=>p[2]==='ready').forEach((p,pi)=>{const cs=[COLORS[pi%5]];if(pi%2===0)cs.push(COLORS[(pi+2)%5]);cs.forEach(c=>SIZES.forEach(z=>{const q=[0,0,1,2,3,4,5,7,9,12,14,6,8,10][Math.floor(r2()*14)];STOCK.push({p:p[0],price:p[1],c,z,q,subs:q===0?3+Math.floor(r2()*10):0})}))});
+S.fstk='attn';S.pv=PRODUCTS[0][0];S.flw='';S.flk='';
+/* ========= أدوات ========= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const me=()=>TEAM[S.who];const dn=n=>n==='Rafa'?'رفا':n;const can=p=>(S.roles[me()[1]]||[]).includes(p)&&me()[2];
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const log=w=>{S.log.unshift({d:'اليوم',t:now(),who:me()[0],what:w});S.log=S.log.slice(0,60);save()};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const stChip=s=>{const m={'جديد':'c-info','قيد التجهيز':'c-warn','تم الشحن جزئيًا':'c-gold','تم الشحن':'c-gold','تم التوصيل':'c-ok'};return `<span class="chip ${m[s]||''}">${esc(s)}</span>`};
+const route=p=>({'مدى':'عبر بوابة الدفع · نفس اليوم غالبًا','Apple Pay':'عبر بوابة الدفع','فيزا/ماستركارد':'عبر بوابة الدفع · حتى 14 يوم','تمارا':'عبر بوابة الدفع','تابي':'ربط مباشر مع تابي'}[p]);
+const madaDays=r=>30-Math.floor((today-r.payDate)/864e5);
+const late=o=>o.hrs>=24&&(o.status==='جديد'||o.status==='قيد التجهيز')&&!o.ships.some(s=>s.tracking);
+const stale=r=>!r.rejected&&(r.stage===3||r.stage===4)&&Date.now()-r.upd>48*H;
+const ago=t=>{const h=Math.floor((Date.now()-t)/H);return h<1?'قبل أقل من ساعة':h<48?`قبل ${h} ساعة`:(Math.floor(h/24)===2?'قبل يومين':`قبل ${Math.floor(h/24)} أيام`)};
+const alerts=()=>{const A=[];
+ orders.filter(late).forEach(o=>A.push({k:'late',lvl:'bad',t:`الطلب #${o.id} مرّ عليه ${o.hrs} ساعة وما انشحن`,s:`${o.customer} · ${o.courier}`}));
+ S.returns.filter(stale).forEach(r=>A.push({k:'stale',lvl:'bad',r:r.id,t:`${r.type} ${r.id}: القطعة في المستودع أكثر من 48 ساعة بدون تحديث`,s:`آخر تحديث ${ago(r.upd)} · لا تغيير حالة ولا استرداد`}));
+ S.returns.filter(r=>!r.rejected&&r.stage===3&&!stale(r)).forEach(r=>A.push({k:'arrived',lvl:'',r:r.id,t:`${r.type} ${r.id}: وصلت القطعة المستودع`,s:`${r.item} · ${ago(r.upd)}`}));
+ return A};
+
+const VIEWS=[['home','الرئيسية',null],['orders','الطلبات','orders_view'],['shipping','الشحن','shipping'],['stock','المخزون','inventory'],['returns','الإرجاع والاستبدال','returns'],['refunds','الاسترداد','refunds'],['notify','إشعارات العملاء','marketing'],['portal','بوابة العميلة',null],['activity','سجل الحركات','audit'],['team','الموظفين والصلاحيات','team']];
+
+/* ========= العرض ========= */
+function nav(){
+  const open=S.returns.filter(r=>!r.rejected&&r.stage<5).length;
+  const al=alerts().length;
+  $('nav').innerHTML=VIEWS.map(([k,l,p])=>`<a href="#${k}" ${S.view===k?'aria-current="page"':''} class="${p&&!can(p)?'off':''}">${l}${k==='returns'?`<span class="n">${open}</span>`:k==='home'&&al?`<span class="n" style="background:var(--bad);color:#fff">${al}</span>`:''}</a>`).join('');
+  const cur=$('nav').querySelector('[aria-current]');if(cur&&$('nav').scrollWidth>$('nav').clientWidth)cur.scrollIntoView({inline:'center',block:'nearest'});
+}
+function locked(p){return p&&!can(p)?`<div class="lock">ليس لديك صلاحية الوصول لهذا القسم.</div>`:''}
+
+function home(){
+  const ready=orders.filter(o=>o.status==='قيد التجهيز').length;
+  const arrived=S.returns.filter(r=>r.stage===3||r.stage===4).length;
+  const refunded=S.returns.filter(r=>r.stage===5).reduce((s,r)=>s+r.amount,0);
+  const mada=S.returns.filter(r=>r.pay==='مدى'&&r.stage<5&&!r.rejected&&madaDays(r)<=7);
+  const counts=STAGES.map((s,i)=>S.returns.filter(r=>r.stage===i&&!r.rejected).length);const mx=Math.max(...counts,1);
+  const A=alerts();
+  const mon=S.returns.filter(r=>!r.rejected&&r.created.getMonth()===today.getMonth()&&r.created.getFullYear()===today.getFullYear());
+  const monVal=mon.reduce((s,r)=>s+r.amount,0),nRet=mon.filter(r=>r.type==='إرجاع').length,nEx=mon.filter(r=>r.type==='استبدال').length;
+  const pc={};PRODUCTS.forEach(p=>pc[p[0]]=0);orders.forEach(o=>o.items.forEach(x=>pc[x.name]++));
+  const ranked=Object.entries(pc).sort((a,b)=>b[1]-a[1]),pmx=Math.max(ranked[0][1],1);
+  const pbar=([n,c])=>`<div class="bar"><span>${esc(n)}</span><span class="t"><i style="width:${c/pmx*100}%"></i></span><b>${c}</b></div>`;
+  const retOrders=new Set(S.returns.filter(r=>!r.rejected).map(r=>r.order));
+  const cour=COURIERS.map(c=>{const os=orders.filter(o=>o.courier===c);return {c,del:os.filter(o=>o.status==='تم التوصيل').length,ret:os.filter(o=>retOrders.has(o.id)).length,way:os.filter(o=>o.status==='تم الشحن'||o.status==='تم الشحن جزئيًا').length,all:os.length}});
+  return `<div class="head"><div><h2>صباح الخير، ${esc(dn(me()[0]))}</h2><p>${fmt(today)}</p></div></div>
+  ${A.length?`<div class="card alerts" style="margin-bottom:22px"><h3>التنبيهات (${A.length})</h3><ul class="list">${A.map(a=>`<li><span class="dot ${a.lvl}"></span><div style="flex:1">${esc(a.t)}<small>${esc(a.s)}</small></div>${a.r?`<button class="btn" data-r="${a.r}">فتح</button>`:a.k==='late'?'<a class="btn" href="#orders" style="text-decoration:none;display:inline-flex;align-items:center">الطلبات</a>':''}</li>`).join('')}</ul></div>`:''}
+  <div class="kpis">
+   <div class="kpi hero"><span>طلبات اليوم</span><b>${orders.filter(o=>o.age<1).length}</b><em>طلب جديد</em></div>
+   <div class="kpi"><span>قيد التجهيز</span><b>${ready}</b><em>طلب</em></div>
+   <div class="kpi"><span>مرتجعات وصلت المستودع</span><b>${arrived}</b><em>قطعة</em></div>
+   <div class="kpi"><span>مبالغ مستردة هذا الشهر</span><b>${refunded.toLocaleString('en-US')}</b><em>ريال</em></div>
+  </div>
+  <h3 style="font-size:26px;margin:6px 0 12px">مؤشرات الشهر</h3>
+  <div class="kpis">
+   <div class="kpi hero"><span>قيمة الإرجاعات هالشهر</span><b>${monVal.toLocaleString('en-US')}</b><em>ريال، إرجاع واستبدال</em></div>
+   <div class="kpi"><span>طلبات الاسترجاع</span><b>${nRet}</b><em>هذا الشهر</em></div>
+   <div class="kpi"><span>طلبات الاستبدال</span><b>${nEx}</b><em>هذا الشهر</em></div>
+  </div>
+  <div class="grid2" style="margin-bottom:16px">
+   ${cour.map(x=>`<div class="card"><h3>${x.c}</h3><div class="kpis" style="margin:0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi" style="background:var(--bg)"><span>تم توصيلها</span><b>${x.del}</b></div><div class="kpi" style="background:var(--bg)"><span>تم إرجاعها</span><b>${x.ret}</b></div><div class="kpi" style="background:var(--bg)"><span>بالطريق</span><b>${x.way}</b></div></div><p class="sub" style="margin:10px 0 0">${x.all} طلب هذا الشهر</p></div>`).join('')}
+   <div class="card"><h3>أكثر القطع طلبًا</h3><div class="bars">${ranked.slice(0,5).map(pbar).join('')}</div></div>
+   <div class="card"><h3>أقل القطع طلبًا</h3><div class="bars">${ranked.slice(-3).reverse().map(pbar).join('')}</div></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><h3>أين وصلت المرتجعات</h3><div class="bars">${STAGES.map((s,i)=>`<div class="bar"><span>${s}</span><span class="t"><i style="width:${counts[i]/mx*100}%"></i></span><b>${counts[i]}</b></div>`).join('')}</div></div>
+   <div class="card"><h3>للمتابعة</h3><ul class="list">
+    ${mada.map(r=>`<li><span class="dot bad"></span><div>استرداد ${esc(r.id)} بمدى ينتهي خلال ${Math.max(madaDays(r),0)} أيام<small>مهلة استرداد مدى 30 يوم</small></div></li>`).join('')}
+    <li><span class="dot info"></span><div>${S.returns.filter(r=>r.auto).length} طلبات إرجاع واستبدال تمت الموافقة عليها تلقائيًا<small>من بوابة العميلة</small></div></li>
+    <li><span class="dot bad"></span><div>${STOCK.filter(v=>v.q===0).length} مقاسات نفدت، و${STOCK.filter(v=>v.q===0).reduce((s,v)=>s+v.subs,0)} عميلة تنتظر التوفر<small>من قسم المخزون</small></div></li>
+    <li><span class="dot ok"></span><div>${orders.filter(o=>o.ships.length>1&&o.status!=='تم التوصيل').length} طلبات مقسّمة لشحنتين<small>جاهز + تفصيل</small></div></li>
+   </ul></div>
+   <div class="card" style="grid-column:1/-1"><h3>آخر الحركات</h3><ul class="list">${S.log.slice(0,6).map(l=>`<li><span class="dot"></span><div><b>${esc(dn(l.who))}</b> ${esc(l.what)}<small>${esc(l.d||'اليوم')} ${esc(l.t)}</small></div></li>`).join('')}</ul>${can('audit')?'<a class="btn" href="#activity" style="text-decoration:none;display:inline-flex;margin-top:10px">كل الحركات</a>':''}</div>
+  </div>`;
+}
+
+function filtered(){
+  const q=S.q.trim().toLowerCase();
+  return orders.filter(o=>(!S.fst||o.status===S.fst)&&(!S.fpay||o.pay===S.fpay)&&(!S.fcr||(S.fcr==='late'?late(o):o.courier===S.fcr))&&(!S.ftype||(S.ftype==='pre'?o.ships.length>1||o.items.some(x=>x.type==='pre'):o.items.every(x=>x.type==='ready')))&&
+   (!q||[o.id,o.customer,o.city,o.courier,o.pay,o.status,...o.items.map(x=>x.name),...o.ships.map(s=>s.tracking)].join(' ').toLowerCase().includes(q)));
+}
+function ordersV(){
+  if(!can('orders_view'))return locked('orders_view');
+  const list=filtered();
+  return `<div class="head"><div><h2>الطلبات</h2></div></div>
+  <div class="tools">
+   <input type="search" id="q" placeholder="ابحث: رقم طلب، عميلة، منتج، رقم تتبع…" value="${esc(S.q)}" aria-label="بحث في الطلبات">
+   <select id="fst" aria-label="الحالة"><option value="">كل الحالات</option>${OST.map(s=>`<option ${S.fst===s?'selected':''}>${s}</option>`).join('')}</select>
+   <select id="fpay" aria-label="طريقة الدفع"><option value="">كل طرق الدفع</option>${PAYS.map(s=>`<option ${S.fpay===s?'selected':''}>${s}</option>`).join('')}</select>
+   <select id="ftype" aria-label="نوع القطع"><option value="">كل الأنواع</option><option value="ready" ${S.ftype==='ready'?'selected':''}>قطع جاهزة فقط</option><option value="pre" ${S.ftype==='pre'?'selected':''}>فيها تفصيل/طلب مسبق</option></select>
+   <select id="fcr" aria-label="المندوب"><option value="">كل المناديب</option>${[...COURIERS,...CARRIERS].map(s=>`<option ${S.fcr===s?'selected':''}>${s}</option>`).join('')}<option value="late" ${S.fcr==='late'?'selected':''}>متأخر +24 ساعة</option></select>
+   <button class="btn p" id="csv" ${can('export')?'':'disabled'}>تنزيل ملف إكسل</button>
+  </div>
+  <p class="sub">${list.length} طلب من ${orders.length}</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>الطلب</th><th>العميلة</th><th>القطع</th><th>الشحنات</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody>
+  ${list.map(o=>`<tr><td class="num"><b>#${o.id}</b><div class="sub">${fmt(o.date)}</div></td><td>${esc(o.customer)}<div class="sub">${esc(o.city)} · ${esc(o.courier)}</div></td>
+   <td>${o.items.map(x=>`${esc(x.name)} <span class="sub">(${x.size})</span>`).join('<br>')}</td>
+   <td><div class="ship">${o.ships.map((s,i)=>`<span class="chip ${s.state==='تم التوصيل'?'c-ok':s.state==='بالطريق'?'c-gold':'c-info'}" title="${esc(s.items.join('، '))}">شحنة ${i+1}: ${esc(s.state)}${s.tracking?' · '+s.tracking:''}</span>`).join('')||'<span class="sub">لم تُنشأ بعد</span>'}</div></td>
+   <td>${esc(o.pay)}</td><td class="num">${sar(o.total)}</td><td>${stChip(o.status)}${late(o)?`<div><span class="chip c-bad">متأخر ${o.hrs} ساعة</span></div>`:''}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function shippingV(){
+  if(!can('shipping'))return locked('shipping');
+  const queue=orders.filter(o=>o.status==='جديد'||o.status==='قيد التجهيز');
+  const R=[['auto','شحن القطع الجاهزة تلقائيًا','إنشاء البوليصة ورقم التتبع عند تأكيد الدفع'],['split','تقسيم الطلب عند وجود قطعة تفصيل','شحنة للجاهز وشحنة للتفصيل'],['notify','إشعار العميلة بمدة كل شحنة','1-3 أيام للجاهز · 10-14 يوم للتفصيل'],['madaAlert','تنبيه قبل انتهاء مهلة استرداد مدى','قبل 7 أيام']];
+  return `<div class="head"><div><h2>الشحن</h2></div><button class="btn p" id="run">تشغيل الآن</button></div>
+  <div class="grid2">
+   <div class="card"><h3>القواعد</h3>${R.map(([k,t,d])=>`<div class="rule"><div><b>${t}</b><div class="sub">${d}</div></div><input type="checkbox" class="sw" data-rule="${k}" ${S.rules[k]?'checked':''} aria-label="${t}"></div>`).join('')}</div>
+   <div class="card"><h3>طابور الشحن (${queue.length})</h3><ul class="list">${queue.slice(0,9).map(o=>`<li><span class="dot ${o.ships.length>1?'info':''}"></span><div>#${o.id} · ${esc(o.customer)}<small>${o.ships.map((s,i)=>`شحنة ${i+1} (${esc(s.carrier)}): ${esc(s.state)} · ${s.eta}`).join(' | ')||'بانتظار الدفع'}</small></div></li>`).join('')}</ul></div>
+  </div>`;
+}
+
+function returnsV(){
+  if(!can('returns'))return locked('returns');
+  const act=S.returns.filter(r=>!r.rejected),rej=S.returns.filter(r=>r.rejected);
+  const RR=[['autoApprove','موافقة تلقائية على طلبات العميلات','ضمن مدة وشروط سياسة المتجر'],['finalSale','رفض فوري للقطع التي لا تقبل الإرجاع','تظهر للعميلة «تعذّر» مباشرة، مثل التفصيل والتخفيضات النهائية'],['window24','رفض تلقائي بعد 24 ساعة من الاستلام','تُحسب من وقت التوصيل المسجّل عند شركة الشحن'],['returnLabel','بوليصة إرجاع تلقائية','تصل العميلة فور الموافقة']];
+  return `<div class="head"><div><h2>الإرجاع والاستبدال</h2></div></div>
+  <div class="card" style="margin-bottom:14px;padding:6px 18px">${RR.map(([k,t,d])=>`<div class="rule"><div><b>${t}</b><div class="sub">${d}</div></div><input type="checkbox" class="sw" data-rule="${k}" ${S.rules[k]?'checked':''} aria-label="${t}"></div>`).join('')}<div class="rule"><div><b>الاسترداد يدوي</b><div class="sub">ينفّذه الموظف المختص بعد فحص القطعة، ويُسجَّل باسمه</div></div><span class="chip c-info">ثابت</span></div></div>
+  <div class="board">${STAGES.map((s,i)=>{const c=act.filter(r=>r.stage===i);return `<section class="col"><h4>${s}<span class="chip">${c.length}</span></h4>${c.map(r=>`<button class="rc" data-r="${r.id}" ${stale(r)?'style="border-color:var(--bad)"':''}><span class="sub"><span class="chip ${r.type==='استبدال'?'c-info':'c-gold'}">${r.type}</span>${r.auto?'<span class="chip c-ok">ذاتي</span>':''}${stale(r)?'<span class="chip c-bad">+48 ساعة بالمستودع</span>':''}</span><b>${esc(r.item)}</b><span class="sub"><span>${esc(r.id)} · #${r.order}</span><span>${sar(r.amount)}</span></span><span class="sub"><span>${esc(r.reason)}</span><span>${esc(r.pay)}</span></span></button>`).join('')}</section>`}).join('')}
+  <section class="col"><h4>مرفوض<span class="chip">${rej.length}</span></h4>${rej.map(r=>`<button class="rc" data-r="${r.id}"><b>${esc(r.item)}</b><span class="sub"><span>${esc(r.id)}</span><span>${sar(r.amount)}</span></span></button>`).join('')}</section></div>`;
+}
+
+function drawer(id){
+  const r=S.returns.find(x=>x.id===id);if(!r)return;
+  const md=r.pay==='مدى'?madaDays(r):null;
+  $('pane').innerHTML=`<button class="x" id="close" aria-label="إغلاق">×</button>
+  <div><span class="chip c-gold">${esc(r.id)}</span> <span class="chip ${r.type==='استبدال'?'c-info':''}">${esc(r.type)}</span><h2 style="font-size:28px;margin-top:8px">${esc(r.item)}</h2><p class="sub">طلب #${r.order} · ${esc(r.customer)} · ${esc(r.city)}</p></div>
+  <div class="kpis" style="margin:0"><div class="kpi"><span>المبلغ</span><b style="font-size:30px">${r.amount}</b><em>ريال</em></div><div class="kpi"><span>الدفع</span><b style="font-size:22px">${esc(r.pay)}</b><em>${route(r.pay)}</em></div></div>
+  ${md!==null&&r.stage<5?`<div class="lock">مهلة استرداد مدى: باقي ${Math.max(md,0)} يوم من أصل 30.</div>`:''}
+  ${stale(r)?`<div class="lock" style="background:var(--badb);color:var(--bad)">القطعة في المستودع من ${ago(r.upd).replace('قبل ','')} بدون تحديث. حرّك الحالة أو نفّذ الاسترداد.</div>`:''}
+  <div><b>السبب:</b> ${esc(r.reason)} · <span class="sub">آخر تحديث ${ago(r.upd)}</span>${r.tracking?`<br><b>شحنة الإرجاع:</b> ${r.tracking}`:''}</div>
+  <ol class="steps">${STAGES.map((s,i)=>`<li class="${r.rejected?'':i<r.stage?'done':i===r.stage?'now':''}">${s}</li>`).join('')}</ol>
+  ${r.notes.map(n=>`<div class="sub">• ${esc(n)}</div>`).join('')}
+  <div class="tools">
+   ${r.rejected?`<button class="btn" data-a="reopen">إعادة فتح</button>`:r.stage<4?`<button class="btn p" data-a="next">نقل إلى «${STAGES[r.stage+1]}»</button>`:r.stage===4?`<button class="btn p" data-a="refund" ${can('refunds')?'':'disabled'}>استرداد ${sar(r.amount)} ${r.pay==='تابي'?'عبر تابي':'عبر بوابة الدفع'}</button>`:'<span class="chip c-ok">تم الاسترداد</span>'}
+   ${!r.rejected&&r.stage<3?`<button class="btn" data-a="reject">رفض الطلب</button>`:''}
+  </div>
+  ${r.stage===4&&!can('refunds')?`<p class="sub">يتطلب صلاحية تنفيذ الاسترداد.</p>`:''}
+  <label class="sub" style="display:grid;gap:6px">ملاحظة داخلية<textarea id="note" rows="2" style="border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:16px"></textarea></label>
+  <button class="btn" data-a="note">حفظ الملاحظة</button>`;
+  $('pane').dataset.id=id;$('drawer').classList.add('on');
+}
+function act(a){
+  const r=S.returns.find(x=>x.id===$('pane').dataset.id);if(!r)return;
+  if(a==='next'){r.stage++;if(r.stage===2&&S.rules.returnLabel&&!r.tracking)r.tracking=trk();log(`نقل ${r.id} إلى «${STAGES[r.stage]}»`);toast(`تم: ${STAGES[r.stage]}`);
+   if(r.stage===3&&S.rules.autoRefund&&r.type==='إرجاع'){r.stage=5;S.log.unshift({d:'اليوم',t:now(),who:'النظام',what:`استرداد تلقائي ${r.id} بمبلغ ${r.amount} ريال`});toast('وصلت القطعة وتم الاسترداد تلقائيًا')}}
+  if(a==='refund'){r.stage=5;r.notes.push(`نفّذ الاسترداد: ${dn(me()[0])}`);log(`نفّذ استرداد ${r.id} بمبلغ ${r.amount} ريال ${r.pay==='تابي'?'عبر تابي':'عبر بوابة الدفع'}`);toast('تم الاسترداد وأُشعرت العميلة')}
+  if(a==='reject'){r.rejected=true;log(`رفض طلب الإرجاع ${r.id}`);toast('تم رفض الطلب')}
+  if(a==='reopen'){r.rejected=false;log(`أعاد فتح ${r.id}`)}
+  if(a!=='note')r.upd=Date.now();
+  if(a==='note'){const v=$('note').value.trim();if(!v)return;r.notes.push(`${me()[0]}: ${v}`);log(`أضاف ملاحظة على ${r.id}`);toast('حُفظت الملاحظة')}
+  save();draw();drawer(r.id);
+}
+
+function refundsV(){
+  if(!can('refunds'))return locked('refunds');
+  const ready=S.returns.filter(r=>r.stage===4&&!r.rejected),done=S.returns.filter(r=>r.stage===5);
+  const G=[['مدى','عبر بوابة الدفع','نفس اليوم غالبًا · خلال 30 يوم من الدفع'],['Apple Pay وفيزا','عبر بوابة الدفع','قد يأخذ حتى 14 يوم حسب البنك'],['تمارا','عبر بوابة الدفع','كامل أو جزئي من نفس الشاشة'],['تابي','ربط مباشر','كامل أو جزئي'],['رصيد المتجر','داخلي','للشراء من المتجر فقط']];
+  return `<div class="head"><div><h2>الاسترداد</h2></div></div>
+  <div class="gw">${G.map(([a,b,c])=>`<div class="g"><b>${a}</b><span class="chip ${b==='ربط مباشر'?'c-info':'c-ok'}">${b}</span><span style="display:block;margin-top:6px">${c}</span></div>`).join('')}</div>
+  <div class="grid2">
+   <div class="card"><h3>جاهز للاسترداد (${ready.length})</h3>${ready.length?`<ul class="list">${ready.map(r=>`<li><span class="dot"></span><div style="flex:1">${esc(r.id)} · ${esc(r.item)}<small>${esc(r.pay)} · ${route(r.pay)}</small></div><button class="btn p" data-refund="${r.id}">${sar(r.amount)}</button></li>`).join('')}</ul>`:'<p class="sub">لا يوجد.</p>'}</div>
+   <div class="card"><h3>تم استردادها (${done.length})</h3><ul class="list">${done.map(r=>`<li><span class="dot ok"></span><div>${esc(r.id)} · ${sar(r.amount)}<small>${esc(r.pay)}</small></div></li>`).join('')}</ul></div>
+  </div>`;
+}
+
+function statusBox(r){const st=r.stage;return `<div class="pick" style="display:block;background:var(--panel)"><span class="sub">حالة طلبك الآن</span><br><b>${r.rejected?'تم رفض الطلب':STAGES[st]}</b><p class="sub" style="margin:6px 0 0">${r.rejected?'تواصلي معنا لو عندك استفسار.':STDESC[st]}</p></div><ol class="steps">${STAGES.map((s,i)=>`<li class="${r.rejected?'':i<st?'done':i===st?'now':''}">${s}</li>`).join('')}</ol>`}
+function portalV(){
+  const p=S.portal,o=delivered[0],ox=delivered[1];
+  let body='';
+  if(p.step===1)body=`<h3 style="font-size:22px">طلب إرجاع أو استبدال</h3><p class="sub">أدخلي رقم الطلب وآخر 4 أرقام من الجوال.</p>
+   <label>رقم الطلب<input id="pord" inputmode="numeric" value="${p.ord||''}" placeholder="مثال: ${o.id}"></label>
+   <label>آخر 4 أرقام من الجوال<input id="pph" inputmode="numeric" maxlength="4" value="${p.ph||''}" placeholder="مثال: 1234"></label>
+   <button class="btn p" data-p="find">متابعة</button>
+   <button class="btn" data-p="trackform">متابعة طلب إرجاع سابق</button>
+   <p class="sub" style="margin:0">للتجربة: #${o.id} استُلم قبل ${o.delH} ساعات، و#${ox.id} استُلم قبل ${ox.delH} ساعة.</p>`;
+  if(p.step==='exp')body=`<h3 style="font-size:22px">تعذّر الإرجاع</h3><div class="pick" style="display:block;background:var(--badb);color:var(--bad)">انتهت مدة الإرجاع. سياسة رافيلا تسمح بالإرجاع خلال ${WIN} ساعة من استلام الطلب، وطلبك #${esc(p.ord)} مستلم قبل ${p.h} ساعة.</div><button class="btn" data-p="reset">رجوع</button>`;
+  if(p.step==='notyet')body=`<h3 style="font-size:22px">طلبك ما وصل بعد</h3><p class="sub">تقدرين تطلبين الإرجاع بعد استلام الطلب، وخلال ${WIN} ساعة من الاستلام.</p><button class="btn" data-p="reset">رجوع</button>`;
+  if(p.step===2){const ord=orders.find(x=>x.id==p.ord)||o;const left=WIN-(ord.delH||0);body=`<h3 style="font-size:22px">طلب #${ord.id}</h3><p class="sub">اختاري القطع · باقي ${left} ساعة على انتهاء مدة الإرجاع</p>
+   ${ord.items.map((x,i)=>{const nr=S.rules.finalSale&&NORET.has(x.name);return nr?`<div class="pick" style="opacity:.75">${esc(x.name)} · ${x.size}<span class="chip c-bad" style="margin-inline-start:auto">تعذّر: لا تقبل الإرجاع</span></div>`:`<label class="pick"><input type="checkbox" class="pit" value="${i}" ${i===0?'checked':''}>${esc(x.name)} · ${x.size}<span class="sub" style="margin-inline-start:auto">${x.price}</span></label>`}).join('')}
+   <label>السبب<select id="prs">${REASONS.map(r=>`<option>${r}</option>`).join('')}</select></label>
+   <label>صورة (اختياري)<input type="file" accept="image/*"></label>
+   <label>نوع الطلب<select id="ptype"><option>إرجاع</option><option>استبدال</option></select></label>
+   <label id="lmt">طريقة الاسترداد<select id="pmt"><option>نفس طريقة الدفع (${esc(ord.pay)})</option><option>رصيد في المتجر</option></select></label>
+   <label id="lsz" style="display:none">المقاس الجديد<select id="psz">${SIZES.map(z=>`<option>${z}</option>`).join('')}</select></label>
+   <button class="btn p" data-p="send">إرسال الطلب</button>`}
+  if(p.step===3){const r=S.returns.find(x=>x.id===p.rid);body=r&&r.auto?`<h3 style="font-size:22px">تمت الموافقة على طلبك ✓</h3><p class="sub">${esc(r.type)} · رقم الطلب ${esc(p.rid)}</p>${r.tracking?`<div class="pick" style="display:block"><span class="sub">بوليصة الإرجاع</span><br><b>${r.tracking}</b></div>`:''}<p class="sub">${r.type==='استبدال'?'سلّمي القطعة للمندوب، ونرسل لك المقاس الجديد بعد فحصها.':'سلّمي القطعة للمندوب، ويُسترد المبلغ بعد فحصها من فريقنا.'}</p>`:`<h3 style="font-size:22px">وصلنا طلبك ✓</h3><p class="sub">رقم الطلب ${esc(p.rid)}.</p>`;if(r)body+=statusBox(r);body+=`<button class="btn" data-p="reset">طلب جديد</button>`}
+  if(p.step==='track'){const ex=S.returns.find(x=>x.stage===4&&!x.rejected)||S.returns[0];body=`<h3 style="font-size:22px">متابعة طلب إرجاع</h3><label>رقم طلب الإرجاع أو رقم الطلب<input id="ptr" value="${esc(p.tr||'')}" placeholder="مثال: ${ex.id}"></label><button class="btn p" data-p="dotrack">عرض الحالة</button><button class="btn" data-p="reset">رجوع</button>`}
+  if(p.step==='trackres'){const r=S.returns.find(x=>x.id===p.tr||String(x.order)===p.tr.replace('#',''))||S.returns.find(x=>x.stage===4&&!x.rejected);body=`<h3 style="font-size:22px">${esc(r.type)} ${esc(r.id)}</h3><p class="sub">${esc(r.item)} · طلب #${r.order}</p>${statusBox(r)}<button class="btn" data-p="reset">رجوع</button>`}
+  const dots=typeof p.step==='number'?p.step:p.step==='exp'||p.step==='notyet'?1:3;
+  return `<div class="head"><div><h2>بوابة العميلة</h2><p>معاينة صفحة الإرجاع في المتجر</p></div></div>
+  <div class="portal"><div class="phone"><div class="ph">رافيلا</div><div class="pb"><div class="pdots">${[1,2,3].map(i=>`<i class="${i<=dots?'on':''}"></i>`).join('')}</div>${body}</div></div>
+</div>`;
+}
+function portalAct(a){
+  const p=S.portal;
+  if(a==='find'){p.ord=$('pord').value.trim().replace('#','')||String(delivered[0].id);p.ph=$('pph').value;const ord=orders.find(x=>x.id==p.ord);
+   if(ord&&ord.status!=='تم التوصيل')p.step='notyet';
+   else if(ord&&S.rules.window24&&ord.delH>WIN){p.h=ord.delH;p.step='exp';S.log.unshift({d:'اليوم',t:now(),who:'النظام',what:`رفض تلقائي لطلب إرجاع على الطلب #${ord.id}: انتهت مدة ${WIN} ساعة من الاستلام`});save()}
+   else p.step=2}
+  else if(a==='send'){const ord=orders.find(x=>x.id==p.ord)||delivered[0];const idx=[...document.querySelectorAll('.pit:checked')].map(x=>+x.value);if(!idx.length){toast('اختاري قطعة تقبل الإرجاع');return}const it=ord.items[idx[0]];
+   const typ=$('ptype').value,au=!!S.rules.autoApprove;const rid='R-'+(1200+S.returns.length);S.returns.unshift({id:rid,order:ord.id,type:typ,auto:au,upd:Date.now(),customer:ord.customer,city:ord.city,courier:ord.courier,pay:ord.pay,item:it.name+' · '+it.size,amount:idx.reduce((s,i)=>s+ord.items[i].price,0),reason:$('prs').value,stage:au?1:0,rejected:false,created:new Date(),payDate:ord.date,tracking:au&&S.rules.returnLabel?trk():'',notes:[typ==='استبدال'?'المقاس الجديد: '+$('psz').value:$('pmt').value]});
+   S.log.unshift({d:'اليوم',t:now(),who:'بوابة العميلة',what:`طلب ${typ} جديد ${rid} على الطلب #${ord.id}`});if(au)S.log.unshift({d:'اليوم',t:now(),who:'النظام',what:`موافقة تلقائية على ${rid}${S.rules.returnLabel?' وإصدار بوليصة الإرجاع':''}`});p.rid=rid;p.step=3;save();toast(au?'تمت الموافقة على الطلب تلقائيًا':'تم استلام الطلب')}
+  else if(a==='trackform'){p.step='track'}
+  else if(a==='dotrack'){p.tr=($('ptr').value||'').trim();p.step='trackres'}
+  else if(a==='reset'){S.portal={step:1}}
+  draw();
+}
+
+function stockV(){
+  if(!can('inventory'))return locked('inventory');
+  const low=v=>v.q>0&&v.q<=5;const rows=STOCK.filter(v=>S.fstk==='all'?true:S.fstk==='low'?low(v):S.fstk==='out'?v.q===0:(low(v)||v.q===0));
+  const pv=STOCK.filter(v=>v.p===S.pv);const pr=PRODUCTS.find(p=>p[0]===S.pv);const cols=[...new Set(pv.map(v=>v.c))];const c0=cols[0];const vs=pv.filter(v=>v.c===c0);const minq=Math.min(...vs.filter(v=>v.q>0).map(v=>v.q));
+  return `<div class="head"><div><h2>المخزون</h2></div></div>
+  <div class="kpis"><div class="kpi hero"><span>أوشك على النفاد</span><b>${STOCK.filter(low).length}</b><em>مقاس ولون · 5 قطع أو أقل</em></div><div class="kpi"><span>نفد</span><b>${STOCK.filter(v=>v.q===0).length}</b><em>مقاس ولون</em></div><div class="kpi"><span>عميلات ينتظرن التوفر</span><b>${STOCK.reduce((s,v)=>s+v.subs,0)}</b><em>كل وحدة على مقاسها ولونها</em></div></div>
+  <div class="grid2">
+   <div class="card"><h3>صفحة المنتج كما تراها العميلة</h3><div class="tools" style="margin:0 0 10px"><select id="fpv" aria-label="القطعة">${PRODUCTS.filter(p=>p[2]==='ready').map(p=>`<option ${S.pv===p[0]?'selected':''}>${esc(p[0])}</option>`).join('')}</select></div>
+    <div class="phone" style="border-width:8px"><div class="ph">رافيلا</div><div class="pb" style="display:grid;gap:10px">
+     <div style="aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,var(--panel),var(--line))"></div>
+     <div><b style="font-size:18px">${esc(S.pv)}</b><div class="sub">${sar(pr[1])} · اللون: ${esc(c0)}</div></div>
+     ${isFinite(minq)&&minq<=5?`<span class="chip c-warn" style="justify-self:start">باقي ${minq} قطع فقط من بعض المقاسات</span>`:''}
+     <div class="tools" style="margin:0">${vs.map(v=>v.q===0?`<span class="chip c-bad" title="أبلغيني عند التوفر">${v.z} · أبلغيني عند التوفر</span>`:`<span class="chip">${v.z}${v.q<=5?' · باقي '+v.q:''}</span>`).join('')}</div>
+     ${[['الوصف','قماش فاخر وخياطة يدوية، مناسب للمناسبات.'],['جدول المقاسات','الصدر والخصر والطول لكل مقاس'],['مدة التوصيل','1 إلى 3 أيام داخل المملكة'],['سياسة الإرجاع',NORET.has(S.pv)?'هذه القطعة لا تقبل الإرجاع':'إرجاع خلال 24 ساعة من الاستلام']].map(([a,b])=>`<div class="pick" style="display:block"><b>${a}</b><br><span class="sub">${b}</span></div>`).join('')}
+    </div></div></div>
+   <div class="card"><h3>المقاسات والألوان</h3><div class="tools" style="margin:0 0 10px"><select id="fstk" aria-label="عرض"><option value="attn" ${S.fstk==='attn'?'selected':''}>تحتاج انتباه</option><option value="low" ${S.fstk==='low'?'selected':''}>أوشك على النفاد</option><option value="out" ${S.fstk==='out'?'selected':''}>نفد</option><option value="all" ${S.fstk==='all'?'selected':''}>الكل</option></select></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>القطعة</th><th>اللون والمقاس</th><th>الكمية</th><th>الحالة</th><th></th></tr></thead><tbody>
+    ${rows.map(v=>{const i=STOCK.indexOf(v);return `<tr><td>${esc(v.p)}</td><td>${esc(v.c)} · ${v.z}</td><td class="num"><b>${v.q}</b></td><td>${v.q===0?`<span class="chip c-bad">نفد · ${v.subs} عميلة تنتظر</span>`:low(v)?`<span class="chip c-warn">أوشك على النفاد</span>`:'<span class="chip c-ok">متوفر</span>'}</td><td><button class="btn" data-addq="${i}">+ 6 قطع</button></td></tr>`}).join('')||'<tr><td>لا يوجد</td></tr>'}
+    </tbody></table></div>
+    <p class="sub">عند إضافة كمية لمقاس نفد، يُرسل إشعار التوفر فقط للعميلات اللي سجّلن على نفس المقاس واللون.</p></div>
+  </div>`;
+}
+
+function activityV(){
+  if(!can('audit'))return locked('audit');
+  const L=S.log.map(l=>({...l,k:LT(l.what)}));const who=[...new Set(L.map(l=>l.who))];const kinds=[...new Set(L.map(l=>l.k))];
+  const rows=L.filter(l=>(!S.flw||l.who===S.flw)&&(!S.flk||l.k===S.flk));
+  const today_=L.filter(l=>(l.d||'اليوم')==='اليوم'&&!['النظام','بوابة العميلة'].includes(l.who));const cnt={};today_.forEach(l=>cnt[l.who]=(cnt[l.who]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  return `<div class="head"><div><h2>سجل الحركات</h2><p>كل حركة في المتجر باسم من سوّاها</p></div></div>
+  <div class="kpis"><div class="kpi hero"><span>حركات الموظفين اليوم</span><b>${today_.length}</b><em>حركة</em></div><div class="kpi"><span>الأكثر نشاطًا اليوم</span><b style="font-size:28px">${top?esc(dn(top[0])):'-'}</b><em>${top?top[1]+' حركات':''}</em></div><div class="kpi"><span>حركات تلقائية</span><b>${L.filter(l=>l.who==='النظام').length}</b><em>من قواعد المنصة</em></div></div>
+  <div class="tools"><select id="flw" aria-label="الموظف"><option value="">كل الموظفين</option>${who.map(w=>`<option value="${esc(w)}" ${S.flw===w?'selected':''}>${esc(dn(w))}</option>`).join('')}</select><select id="flk" aria-label="نوع الحركة"><option value="">كل الأنواع</option>${kinds.map(k=>`<option ${S.flk===k?'selected':''}>${esc(k)}</option>`).join('')}</select></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>من</th><th>الحركة</th><th>النوع</th></tr></thead><tbody>
+  ${rows.map(l=>`<tr><td class="num">${esc(l.d||'اليوم')} ${esc(l.t)}</td><td><b>${esc(dn(l.who))}</b></td><td>${esc(l.what)}</td><td><span class="chip">${esc(l.k)}</span></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function tpl(c){return c.type==='offer'?'عروض رافيلا بدأت: خصومات حتى 30% على قطع مختارة. تسوقي الآن':c.type==='section'?`وصل ${c.section} في رافيلا. اكتشفي التصاميم الجديدة الآن`:`هدية من رافيلا: استخدمي كود ${c.code} واحصلي على خصم ${c.pct}% على طلبك`}
+function notifyV(){
+  if(!can('marketing'))return locked('marketing');
+  const c=S.camp;if(!c.edited)c.text=tpl(c);const aud=AUD.find(a=>a[0]===c.aud)||AUD[0];
+  return `<div class="head"><div><h2>إشعارات العملاء</h2></div></div>
+  <div class="grid2">
+   <div class="card"><h3>إشعار جديد</h3><div style="display:grid;gap:12px">
+    <label class="sub" style="display:grid;gap:4px">نوع الإشعار<select data-c="type" class="fld"><option value="offer" ${c.type==='offer'?'selected':''}>عرض جديد</option><option value="section" ${c.type==='section'?'selected':''}>قسم جديد</option><option value="code" ${c.type==='code'?'selected':''}>كود خصم جديد</option></select></label>
+    ${c.type==='section'?`<label class="sub" style="display:grid;gap:4px">القسم<select data-c="section" class="fld">${SECTIONS.map(x=>`<option ${c.section===x?'selected':''}>${x}</option>`).join('')}</select></label>`:''}
+    ${c.type==='code'?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="sub" style="display:grid;gap:4px">الكود<input data-c="code" class="fld" value="${esc(c.code)}"></label><label class="sub" style="display:grid;gap:4px">نسبة الخصم %<input data-c="pct" class="fld" inputmode="numeric" value="${esc(c.pct)}"></label></div>`:''}
+    <label class="sub" style="display:grid;gap:4px">نص الإشعار<textarea data-c="text" class="fld" rows="3">${esc(c.text)}</textarea></label>
+    <div class="sub">القنوات</div><div class="tools" style="margin:0">${CH.map(([k,l])=>`<label class="pick" style="color:var(--ink)"><input type="checkbox" data-ch="${k}" ${c.ch[k]?'checked':''}>${l}</label>`).join('')}</div>
+    <label class="sub" style="display:grid;gap:4px">المستلمات<select data-c="aud" class="fld">${AUD.map(([k,l,n])=>`<option value="${k}" ${c.aud===k?'selected':''}>${l} (${n.toLocaleString('en-US')})</option>`).join('')}</select></label>
+    <div class="tools" style="margin:0"><label class="pick" style="color:var(--ink)"><input type="radio" name="when" data-when="now" ${c.when==='now'?'checked':''}>إرسال الآن</label><label class="pick" style="color:var(--ink)"><input type="radio" name="when" data-when="later" ${c.when==='later'?'checked':''}>جدولة</label>${c.when==='later'?`<input type="datetime-local" data-c="at" class="fld" value="${esc(c.at)}">`:''}</div>
+    <p class="sub" style="margin:0">يُرسل فقط للعميلات الموافقات على استقبال العروض.</p>
+    <button class="btn p" id="sendCamp">${c.when==='later'?'جدولة الإشعار':'إرسال'} إلى ${aud[2].toLocaleString('en-US')} عميلة</button>
+   </div></div>
+   <div class="card"><h3>المعاينة</h3><div class="phone" style="border-width:8px"><div class="ph">رافيلا</div><div class="pb"><div style="background:var(--panel);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink)"><b style="color:var(--gold-ink,var(--gk))">رافيلا</b><br>${esc(c.text)}</div></div></div></div>
+   <div class="card" style="grid-column:1/-1"><h3>السجل</h3><div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الإشعار</th><th>القنوات</th><th>المستلمات</th><th>الحالة</th></tr></thead><tbody>
+    ${S.camps.map(x=>`<tr><td class="num">${fmt(x.d)}</td><td>${esc(x.t)}</td><td>${esc(x.ch)}</td><td class="num">${x.n.toLocaleString('en-US')}</td><td><span class="chip ${x.st==='مجدول'?'c-info':'c-ok'}">${esc(x.st)}</span></td></tr>`).join('')}
+   </tbody></table></div></div>
+  </div>`;
+}
+
+function teamV(){
+  if(!can('team'))return locked('team');
+  const roles=[...new Set(TEAM.map(t=>t[1]))];
+  return `<div class="head"><div><h2>الموظفين والصلاحيات</h2></div><button class="btn" id="resetR">الإعدادات الافتراضية</button></div>
+  <div class="grid2">
+   <div class="card"><h3>الفريق (${TEAM.length})</h3><div class="scroll"><table class="stack"><thead><tr><th>الموظف</th><th>المنصب</th><th>الحالة</th><th>الصلاحيات</th></tr></thead><tbody>
+    ${TEAM.map(([n,r,a])=>`<tr><td><b>${esc(n)}</b></td><td>${esc(r)}</td><td>${a?'<span class="chip c-ok">مفعّل</span>':'<span class="chip c-bad">غير مفعّل</span>'}</td><td class="sub">${(S.roles[r]||[]).length} من ${PERMS.length}</td></tr>`).join('')}
+   </tbody></table></div></div>
+   <div class="card"><h3>مصفوفة الصلاحيات حسب الدور</h3><div class="scroll"><table class="perm"><thead><tr><th>الصلاحية</th>${roles.map(r=>`<th>${esc(r)}</th>`).join('')}</tr></thead><tbody>
+    ${PERMS.map(([k,l])=>`<tr><td>${l}</td>${roles.map(r=>`<td><input type="checkbox" data-role="${esc(r)}" data-perm="${k}" ${(S.roles[r]||[]).includes(k)?'checked':''} ${r==='مالك المتجر'?'disabled':''} aria-label="${l} · ${esc(r)}"></td>`).join('')}</tr>`).join('')}
+   </tbody></table></div><p class="sub">صلاحيات مالك المتجر ثابتة.</p></div>
+  </div>`;
+}
+
+function draw(){
+  const v={home,orders:ordersV,shipping:shippingV,stock:stockV,returns:returnsV,refunds:refundsV,notify:notifyV,portal:portalV,activity:activityV,team:teamV}[S.view]||home;
+  $('main').innerHTML=v();nav();
+}
+function go(){S.view=(location.hash.slice(1)||'home');if(!VIEWS.some(x=>x[0]===S.view))S.view='home';$('drawer').classList.remove('on');draw();window.scrollTo(0,0)}
+
+const WEL={'مالك المتجر':'كل المتجر تحت نظرك: التنبيهات والمؤشرات والفريق.','مسؤول':'صلاحيات إدارة الطلبات والإرجاعات كاملة بين يديك.','مسؤول شحن':'طابور الشحن والقطع المرتجعة الواصلة بانتظارك.','مسؤول طلبات':'الطلبات والبحث والتصدير جاهزة لك.','سعيد محاسب':'الاستردادات الجاهزة والتقارير بانتظارك.','رناد':'طلبات الإرجاع والاستبدال الجديدة من العميلات بانتظارك.','حصاد':'التقارير والتصدير جاهزة لك.','خطى':'حسابك غير مفعّل حاليًا، تواصل مع مالكة المتجر.'};
+let wt;function welcome(){const [n,r,a]=me(),w=$('welcome');const al=alerts().length;
+  w.innerHTML=`<span class="wm">ر</span><div><b>أهلًا ${esc(dn(n))}</b><span>${esc(r)} · ${esc(WEL[r]||'نتمنى لك يوم عمل موفق.')}</span>${a&&(can('returns')||can('shipping')||can('team'))&&al?`<span>عندك ${al} تنبيهات اليوم.</span>`:''}</div>`;
+  w.classList.add('on');clearTimeout(wt);wt=setTimeout(()=>w.classList.remove('on'),3800)}
+
+/* ========= الأحداث ========= */
+$('who').innerHTML=TEAM.map(([n,r],i)=>`<option value="${i}">${esc(n)} · ${esc(r)}</option>`).join('');
+$('who').value=S.who;
+$('who').addEventListener('change',e=>{S.who=+e.target.value;save();draw();welcome()});
+$('main').addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.c&&t.tagName!=='SELECT'){const c=S.camp;c[t.dataset.c]=t.value;if(t.dataset.c==='text')c.edited=true;else if(t.dataset.c!=='at'){c.edited=false;c.text=tpl(c);const ta=document.querySelector('textarea[data-c=text]');if(ta)ta.value=c.text}const pv=document.querySelector('.card .phone .pb div');if(pv)pv.innerHTML=`<b style="color:var(--gk)">رافيلا</b><br>${esc(c.text)}`;return}
+  if(t.id==='q'){S.q=t.value;const pos=t.selectionStart;draw();const n=$('q');n.focus();n.setSelectionRange(pos,pos)}});
+$('main').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='ptype'){const ex=t.value==='استبدال';$('lmt').style.display=ex?'none':'';$('lsz').style.display=ex?'':'none';return}
+  if(t.dataset.c&&t.tagName==='SELECT'){S.camp[t.dataset.c]=t.value;S.camp.edited=false;draw();return}
+  if(t.dataset.ch){S.camp.ch[t.dataset.ch]=t.checked;return}
+  if(t.dataset.when){S.camp.when=t.dataset.when;draw();return}
+  if(['fst','fpay','ftype','fcr','fstk','flw','flk'].includes(t.id)){S[t.id]=t.value;draw()}
+  if(t.id==='fpv'){S.pv=t.value;draw()}
+  if(t.dataset.rule){S.rules[t.dataset.rule]=t.checked;save();log(`${t.checked?'فعّل':'أوقف'} قاعدة «${t.getAttribute('aria-label')}»`);toast(t.checked?'تم تفعيل القاعدة':'تم إيقاف القاعدة')}
+  if(t.dataset.perm){const r=t.dataset.role,k=t.dataset.perm,a=S.roles[r]||(S.roles[r]=[]);if(t.checked){if(!a.includes(k))a.push(k)}else S.roles[r]=a.filter(x=>x!==k);save();nav();toast('حُدّثت الصلاحيات')}});
+$('main').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.r)drawer(t.dataset.r);
+  if(t.dataset.p)portalAct(t.dataset.p);
+  if(t.dataset.addq){const v=STOCK[+t.dataset.addq];const was=v.q,n=v.subs;v.q+=6;let m=`أضاف 6 قطع لمخزون «${v.p}» ${v.c} مقاس ${v.z}`;if(was===0&&n){m+=` وأُرسل إشعار التوفر لـ ${n} عميلات سجّلن على هذا المقاس واللون فقط`;v.subs=0}log(m);draw();toast(was===0&&n?`أُرسل إشعار التوفر لـ ${n} عميلات فقط`:'تمت إضافة الكمية')}
+  if(t.dataset.refund){const r=S.returns.find(x=>x.id===t.dataset.refund);r.stage=5;r.upd=Date.now();log(`نفّذ استرداد ${r.id} بمبلغ ${r.amount} ريال ${r.pay==='تابي'?'عبر تابي':'عبر بوابة الدفع'}`);save();draw();toast('تم الاسترداد')}
+  if(t.id==='sendCamp'){const c=S.camp,aud=AUD.find(a=>a[0]===c.aud)||AUD[0],chs=CH.filter(([k])=>c.ch[k]).map(x=>x[1]);if(!chs.length){toast('اختر قناة واحدة على الأقل');return}if(!c.text.trim()){toast('اكتب نص الإشعار');return}
+   const later=c.when==='later';S.camps.unshift({d:later&&c.at?new Date(c.at):new Date(),t:c.text.slice(0,70),ch:chs.join(' · '),n:aud[2],st:later?'مجدول':'تم الإرسال'});log(`${later?'جدول':'أرسل'} إشعارًا للعملاء: ${c.text.slice(0,40)}`);S.camp={...c,edited:false,when:'now',at:''};save();draw();toast(later?'تمت جدولة الإشعار':`تم إرسال الإشعار إلى ${aud[2].toLocaleString('en-US')} عميلة`)}
+  if(t.id==='resetR'){S.roles=JSON.parse(JSON.stringify(ROLE_DEF));save();draw();toast('تمت استعادة الصلاحيات الافتراضية')}
+  if(t.id==='run'){let c=0;orders.forEach(o=>{if(o.status==='جديد'&&S.rules.auto){o.status='قيد التجهيز';o.ships.forEach(s=>{if(s.state!=='قيد التفصيل'||!S.rules.split){s.tracking=s.tracking||trk()}});c++}});log(`شغّل قواعد الشحن (${c} طلبات)`);save();draw();toast(c?`أُنشئت شحنات لـ ${c} طلبات جديدة`:'لا يوجد طلبات جديدة الآن')}
+  if(t.id==='csv'){const rows=filtered().map(o=>[o.id,fmt(o.date),o.customer,o.city,o.courier,o.items.map(x=>x.name+' '+x.size).join(' + '),o.ships.map(s=>s.tracking).filter(Boolean).join(' / '),o.pay,o.total,o.status]);
+   const txt=[['رقم الطلب','التاريخ','العميلة','المدينة','المندوب','القطع','أرقام التتبع','الدفع','الإجمالي','الحالة'],...rows].map(r=>r.join('\t')).join('\n');
+   (()=>{const csvTxt='\ufeff'+[['رقم الطلب','التاريخ','العميلة','المدينة','المندوب','القطع','أرقام التتبع','الدفع','الإجمالي','الحالة'],...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+   try{const u=URL.createObjectURL(new Blob([csvTxt],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='ravella-orders-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(`نزّل ملف فيه ${rows.length} طلب، يفتح في إكسل`);log(`صدّر ${rows.length} طلب`)}
+   catch(e){navigator.clipboard?.writeText(txt).then(()=>{toast(`نُسخ ${rows.length} طلب، الصقها في إكسل`);log(`صدّر ${rows.length} طلب`)}).catch(()=>toast('تعذر التصدير على هذا الجهاز'))}})()}});
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'||e.target.id==='close'){$('drawer').classList.remove('on');return}const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a)});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('drawer').classList.remove('on')});
+addEventListener('hashchange',go);
+const VK='ravella-demo-view';
+addEventListener('pagehide',()=>{try{sessionStorage.setItem(VK,JSON.stringify({who:S.who,q:S.q,fst:S.fst,fpay:S.fpay,ftype:S.ftype,fcr:S.fcr,portal:S.portal}))}catch(e){}});
+document.getElementById('resetDemo').addEventListener('click',()=>{if(confirm('ترجع كل البيانات التجريبية لوضعها الأصلي؟')){try{localStorage.removeItem(LS);sessionStorage.removeItem(VK)}catch(e){}location.hash='';location.reload()}});
+const boot=d=>{if(d&&typeof d==='object'){['who','q','fst','fpay','ftype','fcr'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(d.portal)S.portal=d.portal;$('who').value=S.who}go();setTimeout(welcome,350)};
+let saved={};try{saved=JSON.parse(sessionStorage.getItem(VK)||'{}')||{}}catch(e){}
+boot(saved);
+}
+</script>
+</body>
+</html>
